@@ -148,6 +148,10 @@ export async function POST(req: NextRequest) {
 
     if (voteLookupError) {
       console.error("Vote lookup error in /api/vote:", voteLookupError.message);
+      return NextResponse.json(
+        { ok: false, error: "server_error", message: "Could not check for an existing vote." },
+        { status: 500 }
+      );
     }
 
     if (existingVote) {
