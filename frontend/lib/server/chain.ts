@@ -107,7 +107,10 @@ export async function relayVerifyVoter(
     args: [wallet, nullifier, issuerSignature],
   });
 
-  await publicClient.waitForTransactionReceipt({ hash: txHash });
+  const receipt = await publicClient.waitForTransactionReceipt({ hash: txHash });
+  if (receipt.status !== "success") {
+    throw new Error("Verification transaction reverted onchain");
+  }
   return txHash;
 }
 
