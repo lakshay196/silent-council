@@ -185,13 +185,14 @@ export default function VerifyPage() {
           Verification
         </p>
         <h1 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Prove it&#39;s you.
+          Try the voting demo.
           <br />
-          <span className="text-indigo-300">Reveal nothing.</span>
+          <span className="text-indigo-300">Verify a wallet.</span>
         </h1>
         <p className="mt-5 text-sm leading-relaxed text-zinc-400">
-          Production accepts @nitk.edu.in emails. This judging demo also accepts
-          Gmail. Your email never leaves your browser in the ZK path.
+          Demo verification uses a mock email derived from your wallet. To verify
+          a real @nitk.edu.in or Gmail address, use email OTP below. OTP sends
+          your email to the server.
         </p>
       </div>
 
@@ -245,25 +246,25 @@ export default function VerifyPage() {
                 disabled={zkBusy || !isConnected}
                 onClick={() => void onZkVerify()}
               >
-                {zkBusy ? "Verifying…" : "Verify NITK email"}
+                {zkBusy ? "Verifying…" : "Verify demo wallet"}
               </Button>
 
               {zkError && (
                 <p className="text-sm text-rose-300" role="alert">{zkError}</p>
               )}
 
-              {/* Auto-surface OTP fallback when ZK fails */}
+              {/* Offer OTP when demo verification fails */}
               {showOtpFallback && (
                 <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-3">
                   <p className="text-xs text-zinc-400 mb-2">
-                    ZK prover unavailable. Use email OTP as fallback?{" "}
-                    <span className="text-zinc-500">(non-ZK — email is seen server-side)</span>
+                    Demo verification failed. Try email OTP instead.{" "}
+                    <span className="text-zinc-500">Your email is seen server-side.</span>
                   </p>
                   <button
                     className="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
                     onClick={() => { setFlow("otp"); setShowOtpFallback(false); }}
                   >
-                    Use OTP fallback →
+                    Use email OTP →
                   </button>
                 </div>
               )}
@@ -278,7 +279,7 @@ export default function VerifyPage() {
           {!verified && flow === "otp" && (
             <>
               <p className="text-xs text-amber-400/80">
-                OTP fallback — your email will be seen server-side (not zero-knowledge).
+                Email OTP sends your address to the server; it is not zero-knowledge.
               </p>
 
               {/* Email input */}
@@ -347,7 +348,7 @@ export default function VerifyPage() {
                 className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
                 onClick={() => { setFlow("zk"); setOtpPhase("entering_email"); setOtpError(""); }}
               >
-                ← Back to ZK verify
+                ← Back to demo verify
               </button>
             </>
           )}
@@ -355,8 +356,8 @@ export default function VerifyPage() {
       </div>
 
       <p className="mt-6 text-center text-xs leading-relaxed text-zinc-500">
-        Verification mints an onchain attestation on Base Sepolia. One email,
-        one vote — forever.
+        Verification registers a nullifier on Base Sepolia. Each nullifier can
+        vote once per proposal.
       </p>
     </main>
   );
