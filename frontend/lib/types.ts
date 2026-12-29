@@ -44,8 +44,9 @@ export function isProposalCategory(value: string): value is ProposalCategory {
 /** Split NEXT_PUBLIC_ALLOWED_DOMAINS on commas. Default: NITK + Gmail for demo. */
 export function parseAllowedDomains(raw: string | undefined): string[] {
   const fallback = "nitk.edu.in,gmail.com";
-  return (raw ?? fallback)
+  const domains = (raw ?? fallback)
     .split(",")
     .map((d) => d.trim().toLowerCase())
     .filter((d) => d.length > 0);
+  return [...new Set(domains)];
 }
