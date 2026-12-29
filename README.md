@@ -1,6 +1,6 @@
 # Silent Council
 
-Verified, anonymous student voting for NITK — on Ethereum.
+Campus voting demo for NITK — on Ethereum.
 
 **Live app:** [https://silent-council-six.vercel.app](https://silent-council-six.vercel.app)
 
@@ -11,13 +11,13 @@ Track: **Make Private Apps using Ethereum**
 
 ## What it is
 
-Campus votes today run on Google Forms and WhatsApp. Those leak who voted, and the count can be changed.
+Campus votes today often run on Google Forms and WhatsApp. Silent Council explores verifiable onchain tallies and limits repeat votes by a registered nullifier.
 
 Silent Council does three things at once:
 
-1. **Verify** that the voter has an allowed college email (`@nitk.edu.in`). For this hackathon demo we also allow `@gmail.com` so judges can try it.
-2. **Hide** the email onchain. The chain stores a **nullifier** (a hash), not the email.
-3. **Publish** the tally on **Base Sepolia**. Anyone can check the transaction. Nobody can vote twice on the same proposal.
+1. **Verify** a demo wallet with a mock email derived from its address, or use email OTP with an allowed `@nitk.edu.in` or `@gmail.com` address.
+2. **Keep the email offchain.** The contract stores a **nullifier** (a hash), not the email.
+3. **Publish** the tally on **Base Sepolia**. Anyone can check the transaction. A registered nullifier can vote once per proposal.
 
 Demo loop: connect wallet → verify → open a proposal → vote → try again → rejected.
 
@@ -29,7 +29,7 @@ Demo loop: connect wallet → verify → open a proposal → vote → try again 
 Student                  Our backend                 Base Sepolia
    |                          |                            |
    |  Connect wallet          |                            |
-   |  Prove email (ZK / OTP)  |                            |
+   |  Demo verify / email OTP |                            |
    | ------------------------>|  Check domain              |
    |                          |  Hash email → nullifier    |
    |                          |  Sign + register voter  -->|  verifyVoter()
@@ -43,9 +43,11 @@ Student                  Our backend                 Base Sepolia
 
 **What we built:** the voting contract, issuer signatures, APIs, and the app.
 
-**What we use (not reinvent):** zk.email for email proofs, EAS on Base Sepolia, wallets via RainbowKit.
+**Integrations:** RainbowKit for wallets, Supabase for email OTP and proposal data. The repository also contains zk.email SDK integration and an EAS schema reference; the current UI does not submit a ZK proof or mint an EAS attestation.
 
-Hackathon note: the live demo uses a fast verify path plus **email OTP as fallback** if the ZK prover is slow. Production would use only the ZK path. OTP is **not** zero-knowledge — the server sees the email. Domain checks (`nitk.edu.in` / `gmail.com`) apply to both paths.
+Hackathon note: the primary button uses a **mock identity** tied to the connected wallet. Email OTP is available as an alternative and is **not** zero-knowledge — the server sees the email. Domain checks (`nitk.edu.in` / `gmail.com`) apply to OTP; the mock path uses a generated `@nitk.edu.in` address.
+
+**Privacy limit:** `nullifierToWallet` is public on the contract, and vote events include the nullifier. An observer can link a vote to its registered wallet. This demo does not provide anonymous ballots. The mock path also does not establish one person per wallet.
 
 ---
 
@@ -53,7 +55,7 @@ Hackathon note: the live demo uses a fast verify path plus **email OTP as fallba
 
 1. Open the [live app](https://silent-council-six.vercel.app).
 2. Use MetaMask (or another wallet) on **Base Sepolia**.
-3. Click **Verify**, then open a proposal and vote.
+3. Click **Verify demo wallet** (or use email OTP), then open a proposal and vote.
 4. Vote again on the same proposal — it should fail.
 5. Optional: open the tx on [Basescan](https://sepolia.basescan.org).
 
@@ -82,7 +84,7 @@ The contract binds one nullifier to one wallet and one vote per proposal.
 - **App:** Next.js 15, TypeScript, Tailwind, shadcn/ui
 - **Wallet:** RainbowKit, wagmi, viem
 - **Chain:** Solidity 0.8.20, OpenZeppelin ECDSA, Base Sepolia
-- **Identity:** `@zk-email/sdk`, email OTP fallback
+- **Identity:** mock demo verification, email OTP; `@zk-email/sdk` integration is present but unused by the current UI
 - **Data:** Supabase (proposals + vote metadata, no email onchain)
 - **Host:** Vercel
 
