@@ -43,6 +43,9 @@ export function getIssuerAccount() {
       "ISSUER_PRIVATE_KEY must be 0x plus 64 hex characters (32 bytes)."
     );
   }
+  if (!/^[0-9a-fA-F]{64}$/.test(hexBody)) {
+    throw new Error("ISSUER_PRIVATE_KEY must contain only hexadecimal characters.");
+  }
   return privateKeyToAccount(privateKey as Hex);
 }
 
