@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parseAllowedDomains } from "@/lib/types";
+import { isValidEmailAddress, parseAllowedDomains } from "@/lib/types";
 import {
   computeEmailNullifier,
   isAddress,
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       wallet?: unknown;
     };
 
-    if (typeof email !== "string" || !email.includes("@")) {
+    if (typeof email !== "string" || !isValidEmailAddress(email)) {
       return NextResponse.json(
         { ok: false, error: "wrong_domain", message: "Invalid email address format" },
         { status: 400 }

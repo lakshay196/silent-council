@@ -50,3 +50,7 @@ export function parseAllowedDomains(raw: string | undefined): string[] {
     .filter((d) => d.length > 0);
   return [...new Set(domains)];
 }
+
+export function isValidEmailAddress(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+$/.test(value.trim());
+}
