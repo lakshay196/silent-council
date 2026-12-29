@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parseAllowedDomains } from "@/lib/types";
+import { isValidEmailAddress, parseAllowedDomains } from "@/lib/types";
 import {
   computeEmailNullifier,
   isAddress,
@@ -111,10 +111,10 @@ export async function POST(req: NextRequest) {
       email = extractEmail(publicInputs) ?? mockEmailForWallet(wallet);
     }
 
-    if (!email) {
+    if (!email || !isValidEmailAddress(email)) {
       await logSybilAttempt(wallet, "invalid_proof");
       return NextResponse.json(
-        { ok: false, error: "invalid_proof", message: "Unable to extract email from proof outputs" },
+        { ok: false, error: "invalid_proof", message: "Unable to extract a valid email from proof outputs" },
         { status: 400 }
       );
     }
