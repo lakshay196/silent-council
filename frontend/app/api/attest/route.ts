@@ -24,7 +24,7 @@ function attestationUidFallback(): string {
 }
 
 function mockEmailForWallet(wallet: string): string {
-  return `demo-${wallet.slice(2, 10).toLowerCase()}@nitk.edu.in`;
+  return `demo-${wallet.slice(2).toLowerCase()}@nitk.edu.in`;
 }
 
 function extractEmail(publicInputs: unknown): string | null {
