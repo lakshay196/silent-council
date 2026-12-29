@@ -191,11 +191,14 @@ export async function POST(req: NextRequest) {
         "0xfd197179776b67f049a8ecea69a6054e6f047500dd0098e669bbba470e77518";
 
       // Insert record into verified_users
-      await admin.from("verified_users").insert({
+      const { error: insertError } = await admin.from("verified_users").insert({
         wallet: normalizedWallet,
         nullifier,
         attestation_uid: attestationUid,
       });
+      if (insertError) {
+        console.error("Failed to insert OTP verified user:", insertError.message);
+      }
 
       return NextResponse.json(
         {
