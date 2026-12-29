@@ -151,7 +151,10 @@ export async function relayVote(
     args: [proposalId, choice, nullifier, issuerSignature],
   });
 
-  await publicClient.waitForTransactionReceipt({ hash: txHash });
+  const receipt = await publicClient.waitForTransactionReceipt({ hash: txHash });
+  if (receipt.status !== "success") {
+    throw new Error("Vote transaction reverted onchain");
+  }
   return txHash;
 }
 
