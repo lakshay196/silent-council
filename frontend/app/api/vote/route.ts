@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
 
     // 3. Check proposal deadline
     const deadlineTime = new Date(proposal.deadline).getTime();
-    if (deadlineTime < Date.now()) {
+    if (!Number.isFinite(deadlineTime) || deadlineTime < Date.now()) {
       return NextResponse.json(
         { ok: false, error: "proposal_closed", message: "Voting deadline has passed for this proposal." },
         { status: 400 }
