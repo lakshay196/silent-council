@@ -62,6 +62,19 @@ Hackathon note: the primary button uses a **mock identity** tied to the connecte
 You need a little Base Sepolia ETH in the wallet you connect.
 
 ---
+##Troubleshooting
+## Troubleshooting
+
+If you face issues while running or testing Silent Council, check the following:
+
+- **Wallet connection issues:** Make sure your wallet is unlocked and connected to the application.
+- **Incorrect network:** Switch your wallet to the Base Sepolia testnet before interacting with the voting contract.
+- **Transaction failures:** Check whether your wallet has sufficient Base Sepolia ETH to pay for gas fees.
+- **Email verification issues:** Use an allowed email address (`@nitk.edu.in` or `@gmail.com`) when testing the email OTP flow.
+- **Local setup issues:** Verify that the required environment variables are configured in `frontend/.env.local`.
+
+For local development, never share or commit private keys, API secrets, or `.env.local` files.
+---
 
 ## Onchain
 
